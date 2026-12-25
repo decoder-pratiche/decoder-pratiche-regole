@@ -1,8 +1,9 @@
 {
  "app": "decoder-pratiche",
+ "anno": 2026,
  "titolo": "Regole 2026",
  "revisione": "dicembre 2026",
- "numero": 2,
+ "numero": 3,
  "valori": {
   "SCAGLIONI": [
    [

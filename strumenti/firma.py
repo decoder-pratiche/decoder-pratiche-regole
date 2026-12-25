@@ -30,6 +30,7 @@ def main():
     vecchie = json.loads(json.load(open('regole-firmate.json', encoding='utf-8'))['dati'])
     if nuove == vecchie: return print('Nessun cambiamento da firmare.')
     if type(nuove.get('numero')) is not int or nuove['numero'] <= vecchie['numero']: ferma(f'"numero" deve essere più alto di {vecchie["numero"]}.')
+    if type(nuove.get('anno')) is not int or not 2026 <= nuove['anno'] <= 2100: ferma('manca "anno": gli scaglioni IRPEF valgono solo per quell\'anno.')
     if not salti: confronta(vecchie['valori'], nuove['valori'])
     pem = os.environ.get('CHIAVE_REGOLE', '').strip()
     if not pem: ferma('manca il segreto CHIAVE_REGOLE.')
